@@ -202,3 +202,31 @@ bindkey '^S' .history-incremental-search-forward
 
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 eval "$(zoxide init zsh)"
+
+
+venv () {
+  source_venv() {
+    echo "Activating virtual environment.";
+    echo "${PWD}/.venv/bin/activate;"
+    source ${PWD}/.venv/bin/activate;
+  }
+
+  # Check if venv is installed
+  if [ -d ".venv" ]; then
+    echo "Virtual environment already exists.";
+    source_venv;
+  elif [ -f "pyproject.toml" ]; then
+    if grep -q "\[tool.poetry\]" pyproject.toml; then
+      echo "Activating poetry shell."
+      poetry shell;
+    fi
+    echo "Creating virtual environment.";
+    python3 -m venv .venv;
+    source_venv
+  else
+    echo "Creating virtual environment.";
+    python3 -m venv .venv;
+    source_venv
+  fi
+}
+
