@@ -1,0 +1,26 @@
+---
+- name: Dotfiles Bootstrap
+  hosts: localhost
+  connection: local
+  gather_facts: yes
+
+  tasks:
+    - name: Import base role
+      import_role:
+        name: base
+      tags: [bootstrap, packages]
+
+    - name: Import 1Password role
+      import_role:
+        name: 1password
+      tags: [bootstrap, 1password]
+
+    - name: Import mise role
+      import_role:
+        name: mise
+      tags: [bootstrap, mise]
+
+    - name: Import chezmoi role
+      import_role:
+        name: chezmoi
+      tags: [bootstrap, dotfiles]

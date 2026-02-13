@@ -1,0 +1,56 @@
+---
+- name: Detect OS family
+  ansible.builtin.set_fact:
+    os_family: "{{ ansible_facts['os_family'] | lower }}"
+  when: ansible_facts['os_family'] is defined
+
+- name: Override for Arch Linux
+  ansible.builtin.set_fact:
+    os_family: "arch"
+  when: ansible_facts['distribution'] is defined and ansible_facts['distribution']|lower in ['arch', 'manjaro', 'endeavouros', 'garuda', 'archlinux', 'cachyos']
+
+- name: Show detected OS
+  ansible.builtin.debug:
+    msg: "Detected OS for 1Password: {{ os_family }}"
+
+- name: Check if 1Password CLI is installed
+  ansible.builtin.command:
+    cmd: command -v op
+  register: op_check
+  changed_when: false
+  failed_when: false
+
+- name: Check for AUR helper (yay)
+  ansible.builtin.command:
+    cmd: command -v yay
+  register: yay_check
+  changed_when: false
+  failed_when: false
+
+- name: Check for AUR helper (paru)
+  ansible.builtin.command:
+    cmd: command -v paru
+  register: paru_check
+  changed_when: false
+  failed_when: false
+
+- name: Note about 1Password on Arch
+  ansible.builtin.debug:
+    msg: "1Password CLI on Arch requires sudo. Install manually: yay -S 1password-cli"
+  when:
+    - os_family == "arch"
+    - op_check.rc != 0
+
+- name: Note about 1Password on Debian
+  ansible.builtin.debug:
+    msg: "1Password CLI on Debian requires sudo. See: https://1password.com/downloads/linux/"
+  when:
+    - os_family == "debian"
+    - op_check.rc != 0
+
+- name: Note about 1Password on macOS
+  ansible.builtin.debug:
+    msg: "1Password CLI on macOS: brew install --cask 1password-cli"
+  when:
+    - os_family == "darwin"
+    - op_check.rc != 0

@@ -1,0 +1,28 @@
+[settings]
+experimental = true
+
+[tools]
+python = "3.13"
+node = "lts"
+rust = "latest"
+go = "latest"
+
+fzf = "latest"
+fd = "latest"
+ripgrep = "latest"
+lsd = "latest"
+bat = "latest"
+zoxide = "latest"
+delta = "latest"
+starship = "latest"
+lazygit = "latest"
+lazydocker = "latest"
+atuin = "latest"
+just = "latest"
+
+duf = "latest"
+dust = "latest"
+
+fastfetch = "latest"
+ghq = "latest"
+yazi = "latest"

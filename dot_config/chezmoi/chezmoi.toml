@@ -1,0 +1,10 @@
+[data]
+    name = "João Ricardo Lhullier Lugão"
+    email = "joaolhullier@gmail.com"
+    github_username = "jlugao"
+
+[data.onepassword]
+    vault_personal = "Privado"
+
+[hooks.apply.post]
+command = "/home/jlugao/.local/share/chezmoi/chezmoi_scripts/setup-mise.sh"

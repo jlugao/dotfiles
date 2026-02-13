@@ -1,0 +1,7 @@
+[data]
+    name = "João Ricardo Lhullier Lugão"
+    email = "joaolhullier@gmail.com"
+    github_username = "jlugao"
+
+[data.onepassword]
+    vault_personal = "Privado"

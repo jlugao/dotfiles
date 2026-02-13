@@ -1,0 +1,31 @@
+---
+base_packages_arch:
+  - git
+  - curl
+  - wget
+  - unzip
+  - zsh
+  - tmux
+  - ansible
+  - python
+
+base_packages_debian:
+  - git
+  - curl
+  - wget
+  - unzip
+  - zsh
+  - tmux
+  - ansible
+  - python3
+  - python3-pip
+
+base_packages_macos:
+  - git
+  - curl
+  - wget
+  - unzip
+  - zsh
+  - tmux
+  - ansible
+  - python3

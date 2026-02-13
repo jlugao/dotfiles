@@ -1,0 +1,31 @@
+# ============================================
+# Zsh Configuration - Managed by Chezmoi
+# ============================================
+
+# Path configuration
+path+=("/home/jlugao/.cargo/bin", "/home/jlugao/.local/bin")
+export path
+
+# Mise (language/tool manager)
+eval "$($HOME/.local/bin/mise activate zsh)"
+
+# Atuin (shell history)
+eval "$(atuin init zsh)"
+
+# Zoxide (smart cd)
+eval "$(zoxide init zsh)"
+
+# Starship prompt
+eval "$(starship init zsh)"
+
+# FZF
+source <(fzf --zsh)
+
+# Nvim as editor
+export EDITOR=nvim
+
+# Load aliases
+source "$HOME/.aliases.zsh"
+
+# Load secrets (encrypted)
+source "$HOME/.secrets.zsh"

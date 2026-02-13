@@ -1,0 +1,13 @@
+README.md
+LICENSE
+Justfile
+ansible/
+lima/
+docs/
+.git/
+
+# Linux desktop configs - only on Linux (not macOS, not servers/WSL)
+{{ if or (ne .chezmoi.os "linux") (contains "WSL" .chezmoi.kernel.osrelease) (contains "microsoft" .chezmoi.kernel.osrelease) }}
+.config/niri
+.config/noctalia
+{{ end }}

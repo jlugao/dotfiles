@@ -1,0 +1,12 @@
+---
+- name: Apply chezmoi dotfiles
+  ansible.builtin.command:
+    cmd: chezmoi apply --force
+  register: chezmoi_apply
+  changed_when: true
+  failed_when: false
+
+- name: Show chezmoi apply output
+  ansible.builtin.debug:
+    msg: "{{ chezmoi_apply.stdout }}"
+  when: chezmoi_apply.stdout | length > 0

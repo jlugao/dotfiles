@@ -1,0 +1,29 @@
+---
+- name: Detect OS family
+  ansible.builtin.set_fact:
+    os_family: "{{ ansible_facts['os_family'] | lower }}"
+  when: ansible_facts['os_family'] is defined
+
+- name: Override for Arch Linux
+  ansible.builtin.set_fact:
+    os_family: "arch"
+  when: ansible_facts['distribution'] is defined and ansible_facts['distribution']|lower in ['arch', 'manjaro', 'endeavouros', 'garuda', 'archlinux', 'cachyos']
+
+- name: Show detected OS
+  ansible.builtin.debug:
+    msg: "Detected OS: {{ os_family }}"
+
+- name: Note about system packages
+  ansible.builtin.debug:
+    msg: "System packages require sudo. Install manually: sudo pacman -S git curl wget unzip zsh tmux python"
+  when: os_family == "arch"
+
+- name: Note about Debian packages
+  ansible.builtin.debug:
+    msg: "System packages require sudo. Install manually: sudo apt install git curl wget unzip zsh tmux python3"
+  when: os_family == "debian"
+
+- name: Note about macOS packages
+  ansible.builtin.debug:
+    msg: "System packages require Homebrew. Install manually: brew install git curl wget unzip zsh tmux python3"
+  when: os_family == "darwin"
