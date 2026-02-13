@@ -1,0 +1,6 @@
+path+=("/home/jlugao/.cargo/bin", "/home/jlugao/.local/bin")
+export path
+
+export EDITOR=nvim
+
+eval "$(starship init zsh)"
